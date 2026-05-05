@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: #0a0a0f;
+    color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #111118; }
+  ::-webkit-scrollbar-thumb { background: #2d2d3f; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #6c63ff; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-orbit-accent text-white font-semibold text-sm
+           hover:bg-violet-500 active:scale-95 transition-all duration-150 cursor-pointer select-none;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-orbit-border text-orbit-text font-semibold text-sm
+           hover:border-orbit-accent hover:text-orbit-accent active:scale-95 transition-all duration-150 cursor-pointer select-none;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg text-orbit-subtext text-sm font-medium
+           hover:bg-orbit-border hover:text-orbit-text transition-all duration-150 cursor-pointer select-none;
+  }
+  .card {
+    @apply bg-orbit-card border border-orbit-border rounded-xl p-5;
+  }
+  .card-hover {
+    @apply card hover:border-orbit-accent/40 hover:shadow-lg hover:shadow-orbit-accent/5 transition-all duration-200 cursor-pointer;
+  }
+  .input {
+    @apply w-full bg-orbit-surface border border-orbit-border rounded-lg px-4 py-2.5 text-sm text-orbit-text placeholder-orbit-muted
+           focus:outline-none focus:border-orbit-accent focus:ring-1 focus:ring-orbit-accent transition-colors duration-150;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold;
+  }
+  .badge-purple { @apply badge bg-orbit-accent/15 text-orbit-accent2; }
+  .badge-green  { @apply badge bg-orbit-green/15 text-orbit-green; }
+  .badge-orange { @apply badge bg-orbit-orange/15 text-orbit-orange; }
+  .badge-red    { @apply badge bg-orbit-red/15 text-orbit-red; }
+  .badge-cyan   { @apply badge bg-orbit-cyan/15 text-orbit-cyan; }
+  .badge-gray   { @apply badge bg-orbit-border text-orbit-subtext; }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-orbit-subtext text-sm font-medium
+           hover:bg-orbit-border hover:text-orbit-text transition-all duration-150 cursor-pointer;
+  }
+  .sidebar-link.active {
+    @apply bg-orbit-accent/10 text-orbit-accent border border-orbit-accent/20;
+  }
+  .section-title {
+    @apply text-2xl font-bold text-orbit-text tracking-tight;
+  }
+  .section-sub {
+    @apply text-orbit-subtext text-sm mt-1;
+  }
+  .glass {
+    @apply bg-white/5 backdrop-blur-sm border border-white/10;
+  }
+  .glow-text {
+    @apply bg-gradient-to-r from-orbit-accent2 via-orbit-accent to-orbit-cyan bg-clip-text text-transparent;
+  }
+}
+
+/* Kanban column drag-over highlight */
+.drag-over { outline: 2px dashed #6c63ff; outline-offset: 4px; border-radius: 12px; }
+
+/* Gantt bar */
+.gantt-bar { height: 28px; border-radius: 6px; position: absolute; top: 50%; transform: translateY(-50%); }
